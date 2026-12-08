@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Adapting to Unfamiliar Robot Arms from Motion History · Ryan Rahman</title>
+<meta name="description" content="Accepted to the UK Manipulation Workshop: robot-arm transfer from measured motion history, by Ryan Rahman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.contact-paper{max-width:900px;margin:auto}
+.contact-paper .collection-intro h1{font-size:clamp(32px,5vw,52px);line-height:1.15}
+.contact-paper section{margin:44px 0}
+.contact-paper h2{font-size:28px;line-height:1.3}
+.contact-paper p{font-size:18px;line-height:1.75}
+.contact-paper figure{margin:28px 0}
+.contact-paper figure img{display:block;width:100%;height:auto}
+.contact-paper figcaption{font-size:15px;line-height:1.6;margin-top:16px;color:var(--muted)}
+.contact-paper code{overflow-wrap:anywhere}
+.results-table{overflow-x:auto;margin:24px 0}
+.results-table table{width:100%;border-collapse:collapse;font-size:16px}
+.results-table th,.results-table td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule)}
+.contact-paper .paper-figure{display:block;width:100%;height:auto;margin:20px 0}.contact-paper .figure-caption{font-size:15px;color:var(--muted)}.contact-paper h2{margin-top:44px}.contact-paper h3{font-size:22px;margin-top:30px}.equation{text-align:center;padding:20px;background:var(--soft)}.contact-paper table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto;margin:24px 0}.contact-paper th,.contact-paper td{padding:12px;border-bottom:1px solid var(--rule);text-align:left}.contact-paper math[display="block"]{display:block;overflow-x:auto;padding:16px 0;font-size:17px}.contact-paper img{max-width:100%;height:auto}.contact-paper .thebibliography{overflow-wrap:anywhere}.contact-paper h1{font-size:28px}.contact-paper h2{font-size:25px}.contact-paper h3{font-size:21px}.contact-paper table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto;margin:24px 0}.contact-paper th,.contact-paper td{padding:12px;border-bottom:1px solid var(--rule);text-align:left}.contact-paper math[display="block"]{display:block;overflow-x:auto;padding:16px 0;font-size:17px}.contact-paper img{max-width:100%;height:auto}.contact-paper .thebibliography{overflow-wrap:anywhere}.contact-paper h1{font-size:28px}.contact-paper h2{font-size:25px}.contact-paper h3{font-size:21px}.contact-paper table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto;margin:24px 0}.contact-paper th,.contact-paper td{padding:12px;border-bottom:1px solid var(--rule);text-align:left}.contact-paper math[display="block"]{display:block;overflow-x:auto;padding:16px 0;font-size:17px}.contact-paper img{max-width:100%;height:auto}.contact-paper .thebibliography{overflow-wrap:anywhere}.contact-paper h1{font-size:28px}.contact-paper h2{font-size:25px}.contact-paper h3{font-size:21px}.paired-scroll{overflow-x:auto}.contact-paper .paired-grid{display:table;min-width:600px}.paired-grid td,.paired-grid th{text-align:center;padding:8px!important}.paired-grid .both{background:#d0dee8}.paired-grid .neither{background:#f5f5f5}.paired-grid .rescued{background:#0d5b4f;color:white}.paired-grid .lost{background:#923825;color:white}.contact-paper .grid-key{font-size:15px}</style><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="site-shell">
+<header class="site-header"><a class="home-link" href="../index.html" aria-label="Ryan Rahman home">Ryan Rahman<span class="brand-dot">.</span></a>
+<nav aria-label="Main navigation"><a href="../research.html">Research</a><a href="../experience.html">Experience</a><a href="../preprints.html" aria-current="page">Preprints</a><a href="../writing.html">Writing</a></nav>
+</header>
+<main id="main"><article class="contact-paper"><header class="collection-intro"><a href="../preprints.html">← Preprints</a><h1>Adapting to Unfamiliar Robot Arms from Motion History</h1><p>Ryan Rahman · University of Waterloo</p><p>Accepted · UK Manipulation Workshop</p><a href="../assets/uk-manipulation/uk_manipulation_extended.pdf">Download PDF ↗</a></header><h2 class="unnumbered" id="abstract">Abstract</h2>
+<p>A controller transferred to a new arm must translate a desired gripper motion into commands for a different kinematic chain. We estimate that relationship from joint and gripper displacements while keeping the learned weights fixed. Across 64 simulated six- and seven-joint arms, three frozen estimators completed 985–1,000 of 1,024 reaching tasks. An analytical estimator completed 1,003. In a separate prospective pick-and-place study on 12 fresh six-joint arms, updating the learned motion map throughout the task completed 34 of 48 placements, compared with 32 when the map was frozen after calibration and 35 for online analytical estimation. Paired trajectories show how updating can bring the gripper into position for closing, but can also cause it to push the cube away during descent. The experiments demonstrate transfer from measured motion and locate individual grasp gains and losses that aggregate completion rates conceal.</p>
+<h2 id="introduction">Introduction</h2>
+<p>A change in joint-axis order or link length changes the gripper displacement produced by a joint command. One route to transfer is to condition a shared policy on the robot’s hardware description <a href="#ref-chen">[1]</a>. Another is to identify physical parameters from recent state and action history <a href="#ref-yu">[2]</a>. We examine whether the controller can infer enough about how the gripper moves to choose its next command. A local motion estimate provides the same interface to different joint counts and allows a direct comparison with analytical identification.</p>
+<p>Reaching and grasping test different parts of that idea. A reach can tolerate an inaccurate command if later observations allow the controller to correct its path. During grasping, an early error can move the object itself. We therefore use reaching to test transfer across kinematic chains and paired pick-and-place episodes to measure when a better approach actually produces a successful grasp.</p>
+<h2 id="controller-and-evaluation">Controller and evaluation</h2>
+<p>The controller observes joint displacement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\Delta q</annotation></semantics></math> and end-effector displacement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math>. It estimates a local Jacobian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> such that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>≈</mo><mi>J</mi><mi mathvariant="normal">Δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\Delta x\approx J\Delta q</annotation></semantics></math>. A joint-token network maps running joint-motion and joint-to-tool cross-statistics to one response column per active joint. Damped least squares converts the goal error into a bounded joint command. The weights are shared across arms within each task suite. The reaching controller knows the number and ordering of its joints and begins with empty history. There are no target-arm gradient updates. The analytical comparison fits the response matrix by regularized least squares on measured transitions.</p>
+<p><em>Reaching across joint counts.</em> In MuJoCo <a href="#ref-mujoco">[3]</a>, we tested eight previously unused joint-axis arrangements per joint count, four geometry and dynamics variants per arrangement, two initial postures and eight goals per posture. This gives 1,024 tasks on 64 bodies. Each of three independently trained checkpoints controlled every arm. A reach succeeded after five consecutive steps within 3 cm of the goal, with a 150-step horizon and a collision-free episode.</p>
+<p><em>Prospective manipulation transfer.</em> We tested a contact-aware pose-estimation variant on three new six-joint bodies in each of four previously used axis families. We varied link lengths, masses, strength and damping by up to 10% around the parent bodies. All 12 passed a common initial-posture screen. Four placements per body yielded 48 paired tasks per condition. Each placement required grasp, lift, transport, release and settling near the target without a prohibited collision.</p>
+<p>All three conditions executed the same 32 calibration commands and received the same interaction caps, pre-close probing, simulator-based geometry protections and bounded recovery. Two used the same frozen learned reference and correction ensembles. One updated their input statistics after executed motions. The other kept its calibration estimate while continuing to observe the arm and act on current pose error. The third updated an analytical estimate online. These comparisons distinguish continuing to adapt from the benefit already obtained during calibration.</p>
+<h2 id="results">Results</h2>
+<div id="tab:reach">
+<table>
+<caption>Reaching on previously unused axis arrangements. Each row uses the same goals and bodies.</caption>
+<tbody>
+<tr>
+<td style="text-align: left;">Estimator</td>
+<td style="text-align: right;">Six joints</td>
+<td style="text-align: right;">Seven joints</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">/512</td>
+<td style="text-align: right;">/512</td>
+<td style="text-align: right;">/1,024</td>
+</tr>
+<tr>
+<td style="text-align: left;">Learned, seed 0</td>
+<td style="text-align: right;">477</td>
+<td style="text-align: right;">508</td>
+<td style="text-align: right;">985</td>
+</tr>
+<tr>
+<td style="text-align: left;">Learned, seed 1</td>
+<td style="text-align: right;">489</td>
+<td style="text-align: right;">511</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Learned, seed 2</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">509</td>
+<td style="text-align: right;">995</td>
+</tr>
+<tr>
+<td style="text-align: left;">Analytical, fixed probe</td>
+<td style="text-align: right;">491</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">1,003</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every reaching checkpoint transferred across joint counts and axis arrangements (Table <a href="#tab:reach" data-reference-type="ref" data-reference="tab:reach">1</a>). The analytical estimator had the highest completion rate of these four conditions. The shared motion representation therefore supports transfer, while this comparison leaves little room for a learned advantage in reaching.</p>
+<figure id="fig:paired"><div class="paired-scroll"><table class="paired-grid"><thead><tr><th scope="col">Arm</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row">Task 1</th><td class="neither" aria-label="Neither placed">·</td><td class="neither" aria-label="Neither placed">·</td><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td></tr><tr><th scope="row">Task 2</th><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="lost" aria-label="Calibration only">−</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td></tr><tr><th scope="row">Task 3</th><td class="neither" aria-label="Neither placed">·</td><td class="rescued" aria-label="Online only">+</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="rescued" aria-label="Online only">+</td><td class="neither" aria-label="Neither placed">·</td><td class="neither" aria-label="Neither placed">·</td></tr><tr><th scope="row">Task 4</th><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="neither" aria-label="Neither placed">·</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="both" aria-label="Both placed">=</td><td class="neither" aria-label="Neither placed">·</td><td class="rescued" aria-label="Online only">+</td><td class="both" aria-label="Both placed">=</td></tr></tbody></table></div><p class="grid-key">= Both placed (31) · + Online only (3) · · Neither placed (13) · − Calibration only (1)</p><figcaption>All 48 matched pick-and-place tasks. Each cell compares continued updates with a fixed, calibration-only motion estimate on the same body, object placement and starting state.</figcaption></figure>
+<p>On the prospective manipulation cohort the online learned controller completed 34/48 tasks, analytical estimation completed 35/48, and calibration-only learned estimation completed 32/48. The learned updates changed four outcomes (Fig. <a href="#fig:paired" data-reference-type="ref" data-reference="fig:paired">1</a>). Their difference from calibration alone was +4.2 percentage points, with a 95% interval of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4.2</mn></mrow><annotation encoding="application/x-tex">-4.2</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>12.5</mn></mrow><annotation encoding="application/x-tex">+12.5</annotation></semantics></math> points from 20,000 bootstrap draws resampling whole arms. Against analytical estimation the paired difference was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.1</mn></mrow><annotation encoding="application/x-tex">-2.1</annotation></semantics></math> points (interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8.3</mn></mrow><annotation encoding="application/x-tex">-8.3</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>4.2</mn></mrow><annotation encoding="application/x-tex">+4.2</annotation></semantics></math>).</p>
+<figure id="fig:grasp" data-latex-placement="!t">
+<p>Online updates (left) · Calibration only (right)</p>
+<img src="../assets/uk-manipulation/uk_grasp_pair.jpg" alt="Matched grasp on Arm 2, Task 3: online updates bring the gripper to the orange cube; calibration-only control leaves it above the cube." loading="lazy" />
+<figcaption>Arm 2, Task 3. The same camera shows the last state before each controller entered the closing phase. With online updates, the gripper reached the orange cube (left). With the calibration estimate fixed, it remained above the cube (right).</figcaption>
+</figure>
+<p><em>A rescued grasp.</em> On Arm 2, Task 3 (Fig. <a href="#fig:grasp" data-reference-type="ref" data-reference="fig:grasp">2</a>), continued updates brought the gripper within 1.8 mm of its target at close entry. With the motion map frozen, it arrived 343 mm from the target, exhausted 12 alignment commands and aborted. A different rescue, Arm 11, Task 4, occurred at lift: both learned conditions maintained two-pad contact through closing, but only the updating controller lifted the cube.</p>
+<p><em>A lost grasp.</em> On Arm 7, Task 2, the updating controller finished descent only 2.8 mm from the original gripper goal. By close entry it had displaced the cube 16.9 mm horizontally, exceeding the shared 8 mm readiness limit. The calibration-only and analytical branches preserved the cube’s starting position and completed the task. A controller can thus reach the commanded pose accurately and still spoil the grasp on the way there.</p>
+<h2 id="discussion">Discussion</h2>
+<p>Measured motion history supported position control across previously unused six- and seven-joint axis arrangements. For contact-rich manipulation, the prospective evidence covers fresh six-joint bodies in familiar families under simulator-based protections. The paired episodes show where history affected alignment, lift and object displacement. Both paired intervals include zero. A next transfer test is to freeze the manipulation controller and compare it on held-out axis families and seven-joint bodies under the same interaction budget.</p>
+<h2 class="unnumbered" id="references">References</h2>
+<h3 class="unnumbered" id="ref-chen">[1]</h3>
+<p>T. Chen, A. Murali, and A. Gupta, “Hardware conditioned policies for multi-robot transfer learning,” in <em>Advances in Neural Information Processing Systems</em>, 2018.</p>
+<h3 class="unnumbered" id="ref-yu">[2]</h3>
+<p>W. Yu, J. Tan, C. K. Liu, and G. Turk, “Preparing for the unknown: Learning a universal policy with online system identification,” in <em>Robotics: Science and Systems</em>, 2017.</p>
+<h3 class="unnumbered" id="ref-mujoco">[3]</h3>
+<p>E. Todorov, T. Erez, and Y. Tassa, “MuJoCo: A physics engine for model-based control,” in <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 2012, pp. 5026–5033.</p>
+</article></main>
+<footer class="site-footer">
+<div><a class="home-link" href="../index.html">Ryan Rahman</a>
+<p>Robot learning &amp; manipulation</p>
+</div>
+<div class="footer-links"><a href="mailto:r8rahman@uwaterloo.ca">Email ↗</a><a href="https://x.com/ryanrahman360">X / Twitter ↗</a><a href="https://github.com/ryanrahman27">GitHub ↗</a><a href="https://www.linkedin.com/in/ryan-rahman27/">LinkedIn ↗</a></div>
+</footer>
+</div>
+
+</body>
+</html>

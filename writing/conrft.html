@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Fine-tuning VLAs past the imitation ceiling · Ryan Rahman</title>
+<meta name="description" content="Ryan Rahman, robot learning researcher working on long-horizon manipulation, post-training, and force-aware manipulation. Founding Research Engineer at Preload and accelerated MASc researcher at Waterloo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script defer src="assets/writing.js"></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="site-shell">
+<header class="site-header"><a class="home-link" href="../index.html" aria-label="Ryan Rahman home">Ryan Rahman<span class="brand-dot">.</span></a>
+<nav aria-label="Main navigation"><a href="../research.html">Research</a><a href="../experience.html">Experience</a><a href="../preprints.html">Papers</a><a href="../writing.html" aria-current="page">Writing</a></nav>
+</header>
+<main id="main" class="writing-article">
+<a class="article-back" href="../writing.html">← All writing</a>
+<article><header class="article-header"><p class="post-meta">February 2026</p><h1>Fine-tuning VLAs past the imitation ceiling</h1></header>
+<div class="post-inner">
+        <a class="paper-card" href="https://arxiv.org/abs/2502.05450" target="_blank" rel="noopener">
+          <span class="pc-label">Paper</span>
+          <span class="pc-title">ConRFT: A Reinforced Fine-tuning Method for VLA Models via Consistency Policy</span>
+          <span class="pc-meta">Chen, Tian, Liu, Zhou, Li, Zhao · arXiv:2502.05450</span>
+        </a>
+        <div class="post-body">
+          <p>One of the biggest weaknesses of imitation-trained VLA models is distribution shift during rollout. Behavior cloning optimizes action prediction on expert states, but once deployed the robot visits states induced by its own policy, and small prediction errors compound quickly. (As I was preparing for my role at AXIBO, I started digging deeper into VLA systems: action heads, value integration, online adaptation, embodiment constraints.) ConRFT proposes a two-stage reinforced fine-tuning pipeline aimed at exactly this problem.</p>
+          <p><b>Stage 1: Cal-ConRFT (offline).</b> Calibrated Q-learning for conservative value estimates, augmented with a behavior-cloning loss under a unified objective:</p>
+          <div class="pipeline">L<sub>π</sub> = β · L<sub>BC</sub> + η · L<sub>Q</sub>
+</div>
+          <p>Trained on only 20–30 demonstrations, so the BC term is needed to stabilize; the hybrid objective improves expected return while staying close to demonstrated behavior.</p>
+          <p><b>Stage 2: HIL-ConRFT (online).</b> Same unified loss, symmetric sampling from demo and replay buffers, and human-in-the-loop interventions for safe exploration, gradually shifting weight from BC (β) toward Q-learning (η). One detail I liked: instead of a diffusion action head, ConRFT uses a lightweight consistency policy head (diffusion horizon discretized into M = 40 steps, a 2-layer MLP), giving efficient inference with value-guided refinement.</p>
+          <p>Across 8 real-world tasks it reaches <b>96.3%</b> average success within 45–90 minutes of online training, a 144% improvement over the supervised baseline with 1.9× shorter episodes (the baseline reached only 31.9% in the same budget). The takeaway: imitation provides a strong prior, but without value-based refinement, policies struggle under their own induced state distribution. ConRFT reframes VLA fine-tuning as consistency-based policy learning guided by Q-estimates and stabilized by behavior cloning.</p>
+        </div>
+      </div></article>
+</main>
+<footer class="site-footer">
+<div><a class="home-link" href="../index.html">Ryan Rahman</a>
+<p>Robot learning &amp; manipulation</p>
+</div>
+<div class="footer-links"><a href="mailto:r8rahman@uwaterloo.ca">Email ↗</a><a href="https://x.com/ryanrahman360">X / Twitter ↗</a><a href="https://github.com/ryanrahman27">GitHub ↗</a><a href="https://www.linkedin.com/in/ryan-rahman27/">LinkedIn ↗</a></div>
+</footer>
+</div>
+
+</body>
+</html>

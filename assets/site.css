@@ -69,12 +69,17 @@ details.post>summary::after{right:0;top:33px;font:11px var(--mono)}
 .post-inner{max-width:850px;padding:24px 0 32px}
 .post-body{font-size:17px}
 .post-body p{max-width:70ch}
-details.post{scroll-margin-top:32px}
-.post-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-bottom:24px;font-size:15px}
-.copy-article-link{font:inherit;color:var(--link);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
-.copy-article-link:hover{background:var(--soft)}
-.copy-article-link:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-.copy-status{color:var(--muted)}
+.writing-list-item{border-bottom:1px solid var(--rule)}
+.writing-list-item>a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:28px 0;color:var(--text);text-decoration:none}
+.writing-list-item .post-meta{grid-column:1/-1}
+.writing-list-item .post-title{font-size:22px;margin:0}
+.writing-arrow{color:var(--link);align-self:center}
+.writing-list-item>a:hover .post-title{text-decoration:underline;text-decoration-color:var(--link)}
+.writing-article{padding-top:48px}
+.article-back{font-size:15px}
+.article-header{margin:40px 0 8px}
+.article-header h1{font-size:clamp(36px,5vw,56px);max-width:850px;margin:8px 0 0}
+.writing-article .post-inner{padding-top:24px}
 .paper-card{max-width:70ch}
 .site-footer{margin:112px 0 0;padding:40px 0;align-items:start;font-size:14px}
 .site-footer p{margin:8px 0}

@@ -31,6 +31,19 @@
 </div>
       <p>Research proposals, deployed manipulation systems, and independent engineering projects. Status and scope are noted with each project.</p>
 
+<details class="research-project" id="dex">
+<summary><img class="project-thumb" src="assets/dex.jpg" alt="" width="160" height="120" loading="lazy"><span class="project-overview"><span class="project-title">Dex</span><span class="project-description">A robot DJ that listens to both decks, matches the beats, and mixes with two hands in Isaac Sim.</span></span><span class="project-indicator" aria-hidden="true"></span></summary>
+<div class="project-body">
+  <p>I named Dex after dexterity. It also sounds like “decks.” I gave OpenAI Skydive one prompt to mix two tracks, then let it watch the cameras and meters to decide what to do next. When it asked Dex to match the beats, Dex listened to both tracks, nudged the jog wheel, and listened again.</p>
+  <figure>
+    <video class="vid" src="assets/dex.mp4" controls playsinline preload="none" poster="assets/dex.jpg" aria-label="Dex mixing two practice tracks in Isaac Sim"></video>
+    <figcaption>Turn the sound on at <b>1:01</b>. One hand rolls off the bass on the first track as the other brings it in on the second. The crossfader stays put.</figcaption>
+  </figure>
+  <p>Could I recreate the whole set from a log of what Dex touched? I shut down the simulator and replayed the recorded controls and timing through the mixer. The audio matched the original set sample for sample. For the public demo, I used the same movements with two synthesized practice tracks.</p>
+  <p><a class="ref" href="https://github.com/ryanrahman27/dex" target="_blank" rel="noopener">Code and replay instructions on GitHub ↗</a></p>
+</div>
+</details>
+
 <details class="research-project" id="delicate-grasping">
 <summary><img class="project-thumb" src="assets/openarm-contact/contact-policy-architecture.png" alt="" width="160" height="120" loading="lazy"><span class="project-overview"><span class="project-title">Learning when to grasp delicate objects</span><span class="project-description">A contact-conditioned policy learns when to grasp while motor feedback determines where the fingers stop.</span></span><span class="project-indicator" aria-hidden="true"></span></summary>
 <div class="project-body contact-research">
